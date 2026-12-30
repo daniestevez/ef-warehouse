@@ -33,6 +33,7 @@ testnet). It is not affiliated with CCP Games.
   what is in a Docking Exchange Storage. A withdrawal avoids it by taking up to
   2 kg more or less of a material.
 - Add `?address=0x…` to the page's address to look at any wallet's storages.
+  The menu "Example warehouses" has some to see (`web/src/examples.rs`).
 
 ## Building
 

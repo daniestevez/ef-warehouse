@@ -4,6 +4,7 @@
 
 #![forbid(unsafe_code)]
 
+mod examples;
 mod node;
 mod state;
 mod view;

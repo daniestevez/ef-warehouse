@@ -104,6 +104,38 @@ button.main {
   outline-offset: 1px;
 }
 
+.menu {
+  position: relative;
+}
+
+.menu summary {
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 0.35rem 0.7rem;
+  cursor: pointer;
+}
+
+.menu ul {
+  position: absolute;
+  right: 0;
+  z-index: 1;
+  margin: 0.25rem 0 0;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 0.6rem 1rem;
+  background: var(--panel);
+  list-style: none;
+  white-space: nowrap;
+}
+
+.welcome h2 {
+  margin-top: 2.5rem;
+}
+
+.share {
+  color: var(--dim);
+}
+
 .welcome {
   max-width: 42rem;
   margin: 2rem 0;
@@ -239,8 +271,12 @@ td {
   text-align: left;
 }
 
-.section th {
+.section th,
+.section td {
   padding-top: 1rem;
+}
+
+.section th {
   color: var(--accent);
   font-weight: 600;
 }

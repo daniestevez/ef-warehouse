@@ -6,6 +6,7 @@ use ef_warehouse_core::plan::{self, Line};
 use ef_warehouse_core::{Address, amount};
 use leptos::prelude::*;
 
+use crate::examples::EXAMPLES;
 use crate::state::{Notice, Session, State};
 
 #[component]
@@ -32,6 +33,17 @@ fn state() -> State {
     expect_context()
 }
 
+/// Links to the examples. They load the page again, as the address in it says
+/// what to show.
+#[component]
+fn Examples() -> impl IntoView {
+    let links = EXAMPLES
+        .iter()
+        .map(|e| view! { <li><a href=format!("?address={}", e.address)>{e.name}</a></li> })
+        .collect_view();
+    view! { <ul>{links}</ul> }
+}
+
 /// "0x1234…abcd".
 fn short(address: Address) -> String {
     let s = address.to_string();
@@ -46,8 +58,8 @@ fn Header() -> impl IntoView {
         view! {
             <span class="address" title=s.address.to_string()>
                 {short(s.address)}
-                {s.wallet.is_none().then_some(" (only looking)")}
             </span>
+            {s.wallet.is_none().then(|| view! { <a href="./">"Go to your own warehouse"</a> })}
             <button on:click=move |_| state.refresh() disabled=busy>
                 "Refresh"
             </button>
@@ -69,6 +81,10 @@ fn Header() -> impl IntoView {
             <span class="busy" role="status">
                 {move || state.busy.get()}
             </span>
+            <details class="menu">
+                <summary>"Example warehouses"</summary>
+                <Examples />
+            </details>
             {move || state.session.get().map(session)}
         </header>
     }
@@ -174,6 +190,9 @@ fn Welcome() -> impl IntoView {
                         .into_any()
                 }}
             </div>
+            <h2>"Example warehouses"</h2>
+            <p>"See how it looks in practice. You need no wallet, and can only look."</p>
+            <Examples />
         </section>
     }
 }
@@ -193,7 +212,7 @@ fn Panels() -> impl IntoView {
             .session
             .with(|s| s.as_ref().is_none_or(|s| s.wallet.is_none()));
         if only_looking {
-            Some("Only looking: connect a wallet to move things.")
+            Some("You are only looking: just the owner can move things.")
         } else if !docked.get() {
             Some("Dock the ship with the warehouse to move things between them.")
         } else {
@@ -319,16 +338,17 @@ fn Picker(
 /// How full the storages of `a` are.
 fn fill(a: &Assembly) -> impl IntoView + use<> {
     let used = a.storages.values().map(|s| s.used).sum();
-    let capacity = a.storages.values().map(|s| s.capacity).sum();
+    let capacity = capacity(a);
     let percent = amount::percent(used, capacity);
     let storages = a.storages.len();
     view! {
         <meter min="0" max="100" value=percent aria-label="Used"></meter>
         <p class="fill">
             {format!(
-                "{} of {} m³ used ({percent:.0}%), {storages} storage{}",
+                "{} of {} m³ used ({}), {storages} storage{}",
                 amount::volume(used),
                 amount::volume(capacity),
+                amount::share(used, capacity),
                 if storages == 1 { "" } else { "s" },
             )}
         </p>
@@ -365,11 +385,18 @@ fn unit(l: &Line) -> &'static str {
     if l.decimals == 0 { "×" } else { "kg" }
 }
 
-fn cells(l: &Line) -> impl IntoView + use<> {
+/// How much the storages of `a` can hold, in nano-m³.
+fn capacity(a: &Assembly) -> u64 {
+    a.storages.values().map(|s| s.capacity).sum()
+}
+
+/// The cells about an item, with its share of `capacity`.
+fn cells(l: &Line, capacity: u64) -> impl IntoView + use<> {
     view! {
         <th scope="row">{items::name(l.type_id)}</th>
         <td>{amount::quantity(l.quantity, l.decimals)} <span class="unit">{unit(l)}</span></td>
         <td>{amount::volume(l.volume)} <span class="unit">"m³"</span></td>
+        <td class="share">{amount::share(l.volume, capacity)}</td>
     }
 }
 
@@ -386,10 +413,11 @@ fn ShipPanel(ship: Memo<Option<Assembly>>, blocked: Signal<bool>) -> impl IntoVi
     move || {
         let s = ship.get()?;
         let tied = s.storages.values().any(|s| plan::ties(&s.contents));
+        let capacity = capacity(&s);
         let rows = sections(&s)
             .into_iter()
             .flat_map(|(_, lines)| lines)
-            .map(|l| view! { <tr>{cells(&l)}</tr> })
+            .map(|l| view! { <tr>{cells(&l, capacity)}</tr> })
             .collect_view();
         Some(view! {
             {fill(&s)}
@@ -430,7 +458,7 @@ fn WarehousePanel(
             .wanted
             .with(|w| w.values().all(|t| t.trim().is_empty()))
     };
-    let row = move |l: Line| {
+    let row = move |l: Line, capacity: u64| {
         let id = l.type_id;
         let name = items::name(id);
         let label = format!("Withdraw {name}");
@@ -451,7 +479,7 @@ fn WarehousePanel(
         let all = amount::quantity(l.quantity, l.decimals);
         view! {
             <tr class:hidden=hidden class:wanted=move || !text().trim().is_empty()>
-                {cells(&l)}
+                {cells(&l, capacity)}
                 <td class="take">
                     <input
                         type="text"
@@ -494,19 +522,24 @@ fn WarehousePanel(
     };
     move || {
         let w = warehouse.get()?;
+        let capacity = capacity(&w);
         let sections = sections(&w);
         let empty = sections.is_empty();
         let bodies = sections
             .into_iter()
             .map(|(section, lines)| {
+                let volume = lines.iter().map(|l| l.volume).sum();
                 view! {
                     <tbody>
                         <tr class="section">
-                            <th colspan="4" scope="rowgroup">
+                            <th colspan="2" scope="rowgroup">
                                 {section.name()}
                             </th>
+                            <td>{amount::volume(volume)} <span class="unit">"m³"</span></td>
+                            <td class="share">{amount::share(volume, capacity)}</td>
+                            <td></td>
                         </tr>
-                        {lines.into_iter().map(row).collect_view()}
+                        {lines.into_iter().map(|l| row(l, capacity)).collect_view()}
                     </tbody>
                 }
             })

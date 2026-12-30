@@ -55,6 +55,17 @@ pub fn percent(part: u64, whole: u64) -> f64 {
     }
 }
 
+/// `part` as a percentage of `whole`: "<0.1%", "0.4%", "12%".
+pub fn share(part: u64, whole: u64) -> String {
+    match percent(part, whole) {
+        _ if part == 0 => "0%".to_owned(),
+        p if p < 0.05 => "<0.1%".to_owned(),
+        // 0.95 and more would be written "1.0%".
+        p if p < 0.95 => format!("{p:.1}%"),
+        p => format!("{p:.0}%"),
+    }
+}
+
 /// A quantity as written by someone.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct Amount {
@@ -137,6 +148,14 @@ mod tests {
         ] {
             assert_eq!(Amount::parse(&quantity(all, 9), 9).unwrap().of(all), all);
         }
+    }
+
+    #[test]
+    fn writes_shares() {
+        let shares = [0, 4, 5, 94, 99, 1249, 10_000].map(|n| share(n, 10_000));
+        let expected = ["0%", "<0.1%", "0.1%", "0.9%", "1%", "12%", "100%"];
+        assert_eq!(shares, expected);
+        assert_eq!(share(0, 0), "0%");
     }
 
     #[test]
