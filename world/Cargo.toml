@@ -1,0 +1,15 @@
+[package]
+name = "ef-warehouse-world"
+description = "Rust bindings for the EVE Frontier world contracts on Sui, generated at build time"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+bcs.workspace = true
+serde.workspace = true
+sui-sdk-types.workspace = true
+
+[build-dependencies]
+ef-warehouse-world-build.workspace = true

@@ -1,0 +1,21 @@
+[package]
+name = "ef-warehouse-core"
+description = "Reads EVE Frontier on-chain storages and moves things between them"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+bcs.workspace = true
+ef-warehouse-world.workspace = true
+futures.workspace = true
+prost = "0.14.6"
+serde.workspace = true
+sui-sdk-types.workspace = true
+# Without `intents`, which needs a client that does not work in the browser.
+sui-transaction-builder = { version = "0.5.0", default-features = false }
+
+[dev-dependencies]
+ureq = "3.6.1"

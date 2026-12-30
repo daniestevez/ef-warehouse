@@ -1,0 +1,27 @@
+[workspace]
+resolver = "3"
+members = ["core", "web", "world", "world-build"]
+# The page (`web`) is built with Trunk, for the browser.
+default-members = ["core", "world", "world-build"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+publish = false
+
+[workspace.dependencies]
+anyhow = "1.0.105"
+# 0.1.6 rather than 0.2: the version sui-sdk-types already uses.
+bcs = "0.1.6"
+ef-warehouse-core = { path = "core" }
+ef-warehouse-world = { path = "world" }
+ef-warehouse-world-build = { path = "world-build" }
+futures = "0.3.34"
+serde = { version = "1.0.230", features = ["derive"] }
+sui-sdk-types = { version = "0.5.0", features = ["hash", "serde"] }
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1

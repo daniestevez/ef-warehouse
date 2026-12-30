@@ -1,0 +1,22 @@
+[package]
+name = "ef-warehouse-world-build"
+description = "Build-time generator of Rust bindings for the EVE Frontier world contracts on Sui"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+bcs.workspace = true
+prettyplease = "0.3.0"
+proc-macro2 = "1.0.107"
+quote = "1.0.47"
+serde.workspace = true
+serde_json = "1.0.157"
+sui-rpc = "0.5.0"
+sui-sdk-types.workspace = true
+syn = { version = "3.0.10", features = ["full"] }
+tokio = { version = "1.54.2", features = ["rt"] }
+toml = "1.2.3"
+tonic = { version = "0.14.11", default-features = false }

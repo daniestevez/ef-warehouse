@@ -1,0 +1,754 @@
+# type ID	name	section	unit	propulsion
+25	Omo Corpse	Other	unit	no
+3069	Sansha Incursion Vanguard System Effects	Other	unit	no
+3072	Incursion Effect Assault	Other	unit	no
+3076	Incursion Effect HQ	Other	unit	no
+3300	Gunnery	Other	kg	no
+3302	Small Projectile Turret	Other	kg	no
+3310	Rapid Firing	Other	kg	no
+3311	Sharpshooter	Other	kg	no
+3312	Motion Prediction	Other	kg	no
+3315	Surgical Strike	Other	kg	no
+3316	Controlled Bursts	Other	kg	no
+3318	Weapon Upgrades	Other	kg	no
+3327	Spaceship Command	Other	kg	no
+3363	Corporation Management	Other	kg	no
+3380	Industry	Other	kg	no
+3386	Mining	Other	kg	no
+3387	Mass Production	Other	kg	no
+3389	Reprocessing Efficiency	Other	kg	no
+3392	Mechanics	Other	kg	no
+3393	Repair Systems	Other	kg	no
+3394	Hull Upgrades	Other	kg	no
+3413	Power Grid Management	Other	kg	no
+3416	Shield Operation	Other	kg	no
+3418	Capacitor Management	Other	kg	no
+3419	Shield Management	Other	kg	no
+3420	Tactical Shield Manipulation	Other	kg	no
+3424	Energy Grid Upgrades	Other	kg	no
+3425	Shield Upgrades	Other	kg	no
+3426	CPU Management	Other	kg	no
+3428	Long Range Targeting	Other	kg	no
+3429	Target Management	Other	kg	no
+3431	Signature Analysis	Other	kg	no
+3443	Trade	Other	kg	no
+3449	Navigation	Other	kg	no
+3450	Afterburner	Other	kg	no
+3451	Fuel Conservation	Other	kg	no
+3453	Evasive Maneuvering	Other	kg	no
+3454	High Speed Maneuvering	Other	kg	no
+3455	Warp Drive Operation	Other	kg	no
+3493	Sansha Incursion Assault System Effects	Other	unit	no
+3494	Sansha Incursion HQ System Effects	Other	unit	no
+3495	Shield Transfer Control Tower	Other	unit	no
+11395	Deep Core Mining	Other	kg	no
+16281	Ice Harvesting	Other	kg	no
+16598	Marketing	Other	kg	no
+21059	Shield Compensation	Other	kg	no
+24268	Supply Chain Management	Other	kg	no
+24625	Advanced Mass Production	Other	kg	no
+27939	Gallente Basic Outpost Factory Platform	Other	kg	no
+27941	Minmatar Basic Outpost Factory Platform	Other	kg	no
+27967	Gallente Outpost Factory Platform	Other	kg	no
+27969	Gallente Advanced Outpost Factory Platform	Other	kg	no
+27971	Minmatar Outpost Factory Platform	Other	kg	no
+27973	Minmatar Advanced Outpost Factory Platform	Other	kg	no
+27975	Gallente Outpost Plant Platform	Other	kg	no
+27977	Gallente Advanced Outpost Plant Platform	Other	kg	no
+27979	Minmatar Outpost Plant Platform	Other	kg	no
+27981	Minmatar Advanced Outpost Plant Platform	Other	kg	no
+27983	Gallente Basic Outpost Plant Platform	Other	kg	no
+27985	Minmatar Basic Outpost Plant Platform	Other	kg	no
+28005	Gallente Basic Outpost Laboratory Platform	Other	kg	no
+28007	Gallente Outpost Laboratory Platform	Other	kg	no
+28009	Gallente Advanced Outpost Laboratory Platform	Other	kg	no
+28011	Minmatar Basic Outpost Laboratory Platform	Other	kg	no
+28013	Minmatar Outpost Laboratory Platform	Other	kg	no
+28015	Minmatar Advanced Outpost Laboratory Platform	Other	kg	no
+28029	Gallente Basic Outpost Refinery Platform	Other	kg	no
+28031	Gallente Outpost Refinery Platform	Other	kg	no
+28033	Gallente Advanced Outpost Refinery Platform	Other	kg	no
+28035	Minmatar Basic Outpost Refinery Platform	Other	kg	no
+28037	Minmatar Outpost Refinery Platform	Other	kg	no
+28039	Minmatar Advanced Outpost Refinery Platform	Other	kg	no
+28053	Gallente Basic Outpost Office Platform	Other	kg	no
+28055	Gallente Outpost Office Platform	Other	kg	no
+28057	Gallente Advanced Outpost Office Platform	Other	kg	no
+28059	Minmatar Basic Outpost Office Platform	Other	kg	no
+28061	Minmatar Outpost Office Platform	Other	kg	no
+28063	Minmatar Advanced Outpost Office Platform	Other	kg	no
+28320	Basic Freedom Program	Other	kg	no
+28356	Cosmic Anomaly	Other	kg	no
+29148	Omo Corpse	Other	unit	no
+29193	Electronic Effect Beacon	Other	unit	no
+30391	Omni Effect Beacon	Other	unit	no
+30844	Class 1 Pulsar Effects	Other	unit	no
+30845	Class 1 Black Hole Effects	Other	unit	no
+30846	Class 1 Cataclysmic Variable Effects	Other	unit	no
+30847	Class 1 Magnetar Effects	Other	unit	no
+30848	Class 1 Red Giant Effects	Other	unit	no
+30849	Class 1 Wolf Rayet Effects	Other	unit	no
+30850	Class 2 Black Hole Effects	Other	unit	no
+30851	Class 3 Black Hole Effects	Other	unit	no
+30852	Class 4 Black Hole Effects	Other	unit	no
+30853	Class 5 Black Hole Effects	Other	unit	no
+30854	Class 6 Black Hole Effects	Other	unit	no
+30860	Class 2 Magnetar Effects	Other	unit	no
+30861	Class 3 Magnetar Effects	Other	unit	no
+30862	Class 4 Magnetar Effects	Other	unit	no
+30863	Class 5 Magnetar Effects	Other	unit	no
+30864	Class 6 Magnetar Effects	Other	unit	no
+30865	Class 2 Pulsar Effects	Other	unit	no
+30866	Class 3 Pulsar Effects	Other	unit	no
+30867	Class 4 Pulsar Effects	Other	unit	no
+30868	Class 5 Pulsar Effects	Other	unit	no
+30869	Class 6 Pulsar Effects	Other	unit	no
+30870	Class 2 Red Giant Effects	Other	unit	no
+30871	Class 3 Red Giant Effects	Other	unit	no
+30872	Class 4 Red Giant Effects	Other	unit	no
+30873	Class 5 Red Giant Effects	Other	unit	no
+30874	Class 6 Red Giant Effects	Other	unit	no
+30875	Class 2 Wolf Rayet Effects	Other	unit	no
+30876	Class 3 Wolf Rayet Effects	Other	unit	no
+30877	Class 4 Wolf Rayet Effects	Other	unit	no
+30878	Class 5 Wolf Rayet Effects	Other	unit	no
+30879	Class 6 Wolf Rayet Effects	Other	unit	no
+30880	Class 2 Cataclysmic Variable Effects	Other	unit	no
+30881	Class 3 Cataclysmic Variable Effects	Other	unit	no
+30882	Class 6 Cataclysmic Variable Effects	Other	unit	no
+30883	Class 5 Cataclysmic Variable Effects	Other	unit	no
+30884	Class 4 Cataclysmic Variable Effects	Other	unit	no
+32634	Default Point Light	Other	kg	no
+32643	swarren	Other	kg	no
+34330	Resource Container	Other	unit	no
+34574	CharacterLegacy14	Other	kg	no
+35799	Drifter Incursion 3 to 4 Victory	Other	unit	no
+35800	Drifter Incursion 5 to 7 Victory	Other	unit	no
+35801	Drifter Incursion 8+ Victory	Other	unit	no
+35802	Drifter Incursion 3 to 4 Defeat	Other	unit	no
+35803	Drifter Incursion 5 to 7 Defeat	Other	unit	no
+35804	Drifter Incursion 8+ Defeat	Other	unit	no
+40725	Guri Hivaa Killer	Other	unit	no
+40726	Guri Hivaa Assassin	Other	unit	no
+40727	Guri Hivaa Rokosabai	Other	unit	no
+40728	Rakka's Rattlesnake	Other	unit	no
+40729	Kazue's Caiman	Other	unit	no
+47449	Inert Capsule	Other	unit	no
+52247	Triglavian Invasion Mild System Effects	Other	unit	no
+52248	Triglavian Invasion Moderate System Effects	Other	unit	no
+52249	Triglavian Invasion Strong System Effects	Other	unit	no
+53025	Triglavian Dreadnought Wreck	Other	unit	no
+53277	Liminal Zirnitra Wreck	Other	unit	no
+54215	System-Wide Warp Speed Bonus	Other	unit	no
+55914	Encounter Surveillance System	Other	unit	no
+56057	Strong Metaliminal Electrical Storm	Other	unit	no
+56058	Weak Metaliminal Exotic Matter Storm	Other	unit	no
+56059	Strong Metaliminal Exotic Matter Storm	Other	unit	no
+56060	Weak Metaliminal Gamma Ray Storm	Other	unit	no
+56061	Strong Metaliminal Gamma Ray Storm	Other	unit	no
+56062	Weak Metaliminal Plasma Firestorm	Other	unit	no
+56063	Strong Metaliminal Plasma Firestorm	Other	unit	no
+56064	Weak Metaliminal Electrical Storm	Other	unit	no
+56967	Strong Volatile Ice Storm	Other	unit	no
+56968	Strong Lowsec Metaliminal Yoiul Festival YC122 Storm	Other	unit	no
+56969	Strong Nullsec Metaliminal Yoiul Festival YC122 Storm	Other	unit	no
+56997	Weak Volatile Ice Storm	Other	unit	no
+56998	Weak Lowsec Metaliminal Yoiul Festival YC122 Storm	Other	unit	no
+56999	Weak Nullsec Metaliminal Yoiul Festival YC122 Storm	Other	unit	no
+64883	Defunct Minmatar Encounter Surveillance System (DO NOT TRANSLATE)	Other	unit	no
+72244	Feral Data	Other	unit	no
+72888	Frontier Starter Pack	Other	kg	no
+73047	Gate Pass (old)	Other	kg	no
+73048	Mining Pass (old)	Other	kg	no
+73192	Ophidian Sensor Cloak	Other	kg	no
+73210	Askur Access Code Cypher	Other	unit	no
+73264	Askur Hive Orders	Other	unit	no
+73314	Settler Intelligence Briefing	Other	unit	no
+77518	C-Lens 60X	Other	unit	no
+77800	Crustal Anorthosite Crystals	Ore	unit	no
+77801	Nickel-Iron Veins	Components	unit	no
+77803	Silicon Dust	Components	unit	no
+77804	Tholin Aggregates	Components	unit	no
+77805	Platinum-Group Veins 	Components	unit	no
+77810	Massive Ataxite Matrix	Ore	unit	no
+77811	Hydrated Gossan Matrix	Ore	unit	no
+78416	Apocalypse Protocol Frame	Other	unit	no
+78417	Bastion Program Frame	Other	unit	no
+78418	Nomad Program Frame	Other	unit	no
+78420	Archangel Protocol Frame	Other	unit	no
+78421	Exterminata Protocol Frame	Other	unit	no
+78422	Equilibrium Program Frame	Other	unit	no
+78423	Water Ice	Components	unit	no
+78426	Native Reef Nodules	Ore	unit	no
+78429	Deep-Core Carbon Ore	Ore	unit	no
+78446	Primitive Rime Shards	Ore	unit	no
+78447	Primordial Anthraxolite Sludge	Ore	unit	no
+78448	Irradiated Anthraxolite Veins	Ore	unit	no
+78449	Irradiated Cryoconite Nodules	Ore	unit	no
+78450	Fluid Core Hermetite	Ore	unit	no
+78451	Crystallizing Core Hermetite	Ore	unit	no
+78452	Stale Core Hermetite	Ore	unit	no
+78453	Sediment Core Hermetite	Ore	unit	no
+79009	Stellar Reconnaissance 	Other	kg	no
+79010	Combat Manuvering	Other	kg	no
+79011	Astro Prospecting	Other	kg	no
+79216	Frontier Survival Crate	Other	kg	no
+81658	EM Disintegrator Charge (S)	Other	unit	no
+82126	Pyro Round	Other	unit	no
+82128	Slug Round	Other	unit	no
+82133	Coilgun Ammo 1 (S)	Other	unit	no
+82134	Coilgun Ammo 1 (M)	Other	unit	no
+82137	EM Disintegrator Charge (M)	Other	unit	no
+82140	Howitzer Ammo 1 (M)	Other	unit	no
+82410	Explosive Nanite Sequencer	Other	unit	no
+82411	EM Nanite Sequencer	Other	unit	no
+82412	Thermal Nanite Sequencer	Other	unit	no
+82413	Kinetic Nanite Sequencer	Other	unit	no
+82967	Zarquis Pocket Spawner	Other	kg	no
+83463	Recycled M-Lens	Other	unit	no
+83487	Feral Mooneater	Other	unit	no
+83552	Feral Drone Frigate Spawner	Other	kg	no
+83553	Feral Drone - Frigate, support and Rare Spawner 	Other	kg	no
+83554	Feral Drone - Cruiser Spawner	Other	kg	no
+83555	Feral Drone - Cruiser, support, rare	Other	kg	no
+83556	Feral Drone - Battleship only	Other	kg	no
+83557	Feral Drone - Battleship, support, rare and commander	Other	kg	no
+83678	Feral Drone Boss Spawner	Other	kg	no
+83818	Fossilized Exotronics	Other	unit	no
+83839	C-Salt	Refined materials	kg	no
+83891	Gravionite	Components	unit	no
+83892	Luminalis	Components	unit	no
+83893	Eclipsite	Components	unit	no
+83894	Radiantium	Components	unit	no
+83895	Radiantium Mining Lens	Other	unit	no
+83896	Gravionite Mining Lens	Other	unit	no
+83897	Luminalis Mining Lens	Other	unit	no
+83898	Eclipsite Mining Lens	Other	unit	no
+83899	Catalytic Dust	Components	unit	no
+83916	Feral Miner spawner 	Other	kg	no
+83978	Navigational Artefact	Other	unit	no
+83979	Oil Painting	Other	unit	no
+83980	Stranger's Head	Other	unit	no
+83981	Miner Hiring Form	Other	unit	no
+83982	Network Pollinator	Other	unit	no
+83983	Old Neurocord	Other	unit	no
+83984	Synod Propaganda	Other	unit	no
+83985	Normalization Permit	Other	unit	no
+83986	Biorhythm Suit	Other	unit	no
+83987	Multimedia Library	Other	unit	no
+83988	Drone Signal Records	Other	unit	no
+83989	Innocence Hive Spawner	Other	kg	no
+84180	Printed Circuits	Components	unit	no
+84182	Reinforced Alloys	Components	unit	no
+84204	Batched Reinforced Alloys	Components	unit	no
+84206	Packaged Reinforced Alloys	Components	unit	no
+84210	Carbon Weave	Components	unit	no
+84810	Ship chassis materials S ( copy )	Components	unit	no
+85278	Defective Mooneater	Other	unit	no
+85291	Deployable Beacon	Other	unit	no
+85292	Feral Overwhelm Spawner	Other	kg	no
+85745	Feral Drone Surveyor Spawner	Other	kg	no
+86465	Fuel Experiment Transcript 1/3	Other	unit	no
+86466	Fuel Experiment Transcript 2/3	Other	unit	no
+86467	Fuel Experiment Transcript 3/3	Other	unit	no
+86615	Jump Drive Test Transcription 1/5	Other	unit	no
+86616	Jump Drive Test Transcription 2/5	Other	unit	no
+86617	Jump Drive Test Transcription 3/5	Other	unit	no
+86618	Jump Drive Test Transcription 4/5	Other	unit	no
+86619	Jump Drive Test Transcription 5/5	Other	unit	no
+86620	Mining Drone Behavior 1/8	Other	unit	no
+86621	Mining Drone Behavior 2/8	Other	unit	no
+86622	Mining Drone Behavior 3/8	Other	unit	no
+86623	Mining Drone Behavior 4/8	Other	unit	no
+86624	Mining Drone Behavior 5/8	Other	unit	no
+86625	Mining Drone Behavior 6/8	Other	unit	no
+86626	Mining Drone Behavior 7/8	Other	unit	no
+86627	Mining Drone Behavior 8/8	Other	unit	no
+86634	Exclave Keep Database Fragment	Other	unit	no
+86635	Exclave Keep Database Fragment	Other	unit	no
+86636	Exclave Keep Database Fragment	Other	unit	no
+86637	Exclave Keep Database Fragment	Other	unit	no
+86638	Exclave Keep Database Fragment	Other	unit	no
+86657	Stillness Keep Database Fragment	Other	unit	no
+86658	Stillness Keep Database Fragment	Other	unit	no
+86659	Stillness Keep Database Fragment	Other	unit	no
+86681	Crude Matter Keep Database Fragment	Other	unit	no
+86682	Crude Matter Keep Database Fragment	Other	unit	no
+86683	Crude Matter Keep Database Fragment	Other	unit	no
+86684	Crude Matter Keep Database Fragment	Other	unit	no
+86685	Crude Matter Keep Database Fragment	Other	unit	no
+86686	Trinary Keep Database Fragment	Other	unit	no
+86687	Trinary Keep Database Fragment	Other	unit	no
+86688	Trinary Keep Database Fragment	Other	unit	no
+86689	Fabricators Keep Database Fragment	Other	unit	no
+86690	Fabricators Keep Database Fragment	Other	unit	no
+86691	Fabricators Keep Database Fragment	Other	unit	no
+86692	Fabricators Keep Database Fragment	Other	unit	no
+86693	Fabricators Keep Database Fragment	Other	unit	no
+86694	Fabricators Keep Database Fragment	Other	unit	no
+86695	Keeper Keep Database Fragment	Other	unit	no
+86696	Keeper Keep Database Fragment	Other	unit	no
+86697	Keeper Keep Database Fragment	Other	unit	no
+86698	Keeper Keep Database Fragment	Other	unit	no
+86699	Keeper Keep Database Fragment	Other	unit	no
+86700	Keeper Keep Database Fragment	Other	unit	no
+86702	Vault Promotional Material	Other	unit	no
+86765	Derelict C304320 Data Fragment	Other	unit	no
+86766	Derelict C304320 Data Fragment	Other	unit	no
+86767	Derelict C304320 Data Fragment	Other	unit	no
+86798	Derelict C102403	Other	unit	no
+87375	Rich Common Ore	Ore	unit	no
+87595	Unrefined Radiantium	Ore	unit	no
+88044	Audio Dungeon - Feral	Other	kg	no
+88045	Audio Dungeon - Exclave 	Other	kg	no
+88234	Troilite Sulfide Grains	Components	unit	no
+88235	Feldspar Crystal Shards	Components	unit	no
+88299	Actor - Constructor	Other	kg	no
+88300	Actor - Scout	Other	kg	no
+88301	Actor - Defender	Other	kg	no
+88302	Actor - Producer	Other	kg	no
+88303	Actor - Miner	Other	kg	no
+88304	Actor - Hauler	Other	kg	no
+88305	Actor - Manager	Other	kg	no
+88390	NPE Step Up Spawner	Other	kg	no
+88561	Thermal Composites	Components	unit	no
+88564	Feral Echo	Components	unit	no
+88565	Still Knot	Components	unit	no
+88764	Salvaged Materials	Other	unit	no
+88765	Mummified Corpse	Other	unit	no
+88768	Floating Container	Other	unit	no
+88769	Floating Container	Other	unit	no
+88780	Echo Chamber	Components	unit	no
+88781	Chitinous Organics	Components	unit	no
+88782	Aromatic Carbon Weave	Components	unit	no
+88783	Kerogen Tar	Components	unit	no
+88839	Batched Printed Circuits	Components	unit	no
+88840	Packaged Printed Circuits	Components	unit	no
+88841	Batched Carbon Weave	Components	unit	no
+88842	Packaged Carbon Weave	Components	unit	no
+88843	Batched Thermal Composites	Components	unit	no
+88844	Packaged Thermal Composites	Components	unit	no
+88887	Compressed Coolant 	Other	unit	no
+89087	Censored Stack U4	Components	unit	no
+89088	Exclave Stack 15R	Components	unit	no
+89089	Building Foam	Components	unit	no
+89258	Hydrocarbon Residue	Components	unit	no
+89259	Silica Grains	Components	unit	no
+89260	Iron-Rich Nodules	Components	unit	no
+89766	Frontier - Summer Event Spawner	Other	kg	no
+89775	SEER I	Other	unit	no
+89776	SEER II	Other	unit	no
+89777	HARBINGER I	Other	unit	no
+89778	HARBINGER II	Other	unit	no
+89779	RAINMAKER II	Other	unit	no
+89780	RAINMAKER I	Other	unit	no
+91011	Xeroti Tidofiza	Other	unit	no
+91206	Void Residue	Other	unit	no
+91210	Void Fragments	Other	unit	no
+91264	Frontier - Summer Event Spawner (Eimur Site) 	Other	kg	no
+91292	Landscapes - Scavenger (Eirhdizhmai)	Other	kg	no
+91293	Landscapes - Scavenger (Arosteukthr)	Other	kg	no
+91354	Logical Pathway	Other	kg	no
+91355	Reactive Pathway	Other	kg	no
+91356	Survival Pathway	Other	kg	no
+91357	Sensory Pathway	Other	kg	no
+91368	Xeroti Tidofiza	Other	unit	no
+91369	Xeroti Tidofiza	Other	unit	no
+91370	Xeroti Tidofiza	Other	unit	no
+91371	Xeroti Tidofiza	Other	unit	no
+91547	Roaming Trader Drone	Other	unit	no
+91700	Mini Printer	Other	unit	no
+91701	Printer	Other	unit	no
+91702	Heavy Printer	Other	unit	no
+91703	Refinery	Other	unit	no
+91704	Heavy Refinery	Other	unit	no
+91708	Assembler	Other	unit	no
+91711	Mini Gate	Other	unit	no
+91712	Heavy Gate	Other	unit	no
+91713	Mini Storage	Other	unit	no
+91714	Storage	Other	unit	no
+91715	Heavy Storage	Other	unit	no
+91718	Monolith 1	Other	unit	no
+91719	Monolith 2	Other	unit	no
+91720	Wall 1	Other	unit	no
+91721	Wall 2	Other	unit	no
+91722	RAINMAKER I	Other	unit	no
+91723	RAINMAKER II	Other	unit	no
+91724	HARBINGER I	Other	unit	no
+91725	HARBINGER II	Other	unit	no
+91726	SEER I	Other	unit	no
+91727	SEER II	Other	unit	no
+91749	Reaping Shell	Other	unit	no
+91937	Calamitous Marrow	Other	unit	no
+91955	Terminal	Other	unit	no
+91966	Base Character Skills	Other	kg	no
+91967	Aggressive Shell	Other	unit	no
+91968	Rugged Shell	Other	unit	no
+91969	Blank Shell	Other	unit	no
+91979	Ancient Shell	Other	unit	no
+91985	Logistics Unit	Other	unit	no
+91997	C-Lens 9001X	Other	unit	no
+92103	Green - Patrol	Other	kg	no
+92104	Green - Patrol 2	Other	kg	no
+92105	Green - Guard 3	Other	kg	no
+92106	Green - Guard 4 (rare)	Other	kg	no
+92107	Green - Dormants 1	Other	kg	no
+92108	Green - Dormants 2	Other	kg	no
+92109	Green - Dormants 3 (rare)	Other	kg	no
+92110	Green - Patrolling Loot Goblin A	Other	kg	no
+92111	Green - Patrolling Loot Goblin B	Other	kg	no
+92112	Green - Death Patrol	Other	kg	no
+92113	Green - Patrol 3	Other	kg	no
+92114	Green - Guard 1	Other	kg	no
+92115	Green - Guard 2	Other	kg	no
+92166	Nest	Other	unit	no
+92436	Memory Acquisition Enhancer	Other	kg	no
+92439	Green - Solo Guard	Other	kg	no
+92440	Green - Duo Guard 	Other	kg	no
+92483	Still Kernel	Components	unit	no
+92515	Yellow - Patrol 1 	Other	kg	no
+92516	Yellow - Patrol 2	Other	kg	no
+92517	Yellow - Guard 3	Other	kg	no
+92518	Yellow - Guard 4	Other	kg	no
+92519	Yellow - Dormant 1	Other	kg	no
+92520	Yellow - Dormant 2	Other	kg	no
+92521	Yellow - Dormant 3	Other	kg	no
+92522	Yellow - Patrolling Loot Goblin A	Other	kg	no
+92523	Yellow - Patrolling Loot Goblin B	Other	kg	no
+92524	Yellow - Death Patrol	Other	kg	no
+92525	Yellow - Guard 1	Other	kg	no
+92526	Yellow - Guard 2	Other	kg	no
+93141	Field Cairn	Other	unit	no
+93230	Central Depot	Other	unit	no
+93596	Heat	Other	kg	no
+93600	Heat	Other	kg	no
+93629	Thermal Shroud	Other	unit	no
+93870	Cruiser NPC	Other	kg	no
+95284	Thrumming Strand	Other	unit	no
+95285	Drained Strand	Other	unit	no
+95302	Emergency Printer	Modules	unit	no
+95303	Handling Room	Modules	unit	no
+95315	Cargo Blister	Modules	unit	no
+95316	Section Repair Unit (SRU)	Modules	unit	no
+95317	Cutting Laser	Modules	unit	no
+95318	Emergency Generator	Modules	unit	no
+95319	Leap	Modules	unit	no
+95320	Propulsion Engine R10	Modules	unit	yes
+95322	Directional Scanner	Modules	unit	no
+95323	Command Pod	Modules	unit	no
+95324	Fuel Bay	Modules	unit	no
+95325	Capacitor	Modules	unit	no
+95326	Thruster	Modules	unit	yes
+95339	Homeostatic Inoculation	Other	unit	no
+95340	Thermal Salve	Other	unit	no
+95341	Psyche Inoculation	Other	unit	no
+95342	Corruption	Other	kg	no
+95343	Brace Weld	Other	unit	no
+95344	Coolant Reservoir	Other	unit	no
+95345	Burnt Salvage	Other	unit	no
+95347	Corruption	Other	kg	no
+95486	Emergency Processor	Modules	unit	no
+95503	Crude Matter Extractor	Modules	unit	no
+95628	Mini Catapult	Other	unit	no
+95639	M-Lens	Other	unit	no
+95678	Ion Tube	Modules	unit	no
+95679	Repeater	Modules	unit	no
+95717	Heavy Catapult	Other	unit	no
+95718	Gravity Sensor	Modules	unit	no
+95753	Stuttergun	Modules	unit	no
+95759	Structural Brace	Modules	unit	no
+95763	EM Scrambler	Modules	unit	no
+95767	Autohelm	Modules	unit	no
+95779	Needle Lens	Other	unit	no
+95811	Launching Hold	Modules	unit	no
+95812	Heat Trap	Other	unit	no
+95824	Fine Young Rupture	Ore	unit	no
+95825	Fine Young Fissure	Ore	unit	no
+95826	Fine Young Fault	Ore	unit	no
+95827	Rough Young Rupture	Ore	unit	no
+95828	Rough Young Fissure	Ore	unit	no
+95829	Rough Young Fault	Ore	unit	no
+95830	Fine Old Rupture	Ore	unit	no
+95831	Fine Old Fissure	Ore	unit	no
+95832	Fine Old Fault	Ore	unit	no
+95833	Rough Old Rupture	Ore	unit	no
+95834	Rough Old Fissure	Ore	unit	no
+95835	Rough Old Fault	Ore	unit	no
+95912	Native Plessite Intergrowth	Ore	unit	no
+95913	Brecciated Octahedrite Fines	Ore	unit	no
+95914	Shocked Mesosiderite Breccia	Ore	unit	no
+95915	Anomalous Gossan Crust	Ore	unit	no
+95916	Anomalous Diamictite Matrix	Ore	unit	no
+95917	Reduced Aubrite Dust	Ore	unit	no
+95918	Segregated Reef Assemblage	Ore	unit	no
+95919	Hydrated Marlstone Nodules	Ore	unit	no
+95920	Primordial Ureilite Aggregate	Ore	unit	no
+95921	Dark Shungite Matrix	Ore	unit	no
+95922	Primitive Chondrule Aggregate	Ore	unit	no
+95923	Primordial Ureilite Fines	Ore	unit	no
+95924	Transitional Shungite Matrix	Ore	unit	no
+95925	Massive Shungite Matrix	Ore	unit	no
+95926	Metamorphosed Anthraxolite Matrix	Ore	unit	no
+95927	Weathered Anthraxolite Matrix	Ore	unit	no
+95928	Irradiated Cryoconite Slab	Ore	unit	no
+95929	Shocked Suevite Matrix	Ore	unit	no
+95930	Pristine Clathrate Deposit	Ore	unit	no
+95931	Primitive Chondrite Dust	Ore	unit	no
+95932	Primitive Chondrite Clasts	Ore	unit	no
+95933	Refractory Syenite Clasts	Ore	unit	no
+95934	Dehydrated Argillite Matrix	Ore	unit	no
+95935	Crustal Eucrite Fragments	Ore	unit	no
+95936	Reduced Aubrite Crystals	Ore	unit	no
+95937	Mantle Chromitite Matrix	Ore	unit	no
+95938	Mantle Dunite Crystals	Ore	unit	no
+95939	Weathered Pyroxenite Fines	Ore	unit	no
+95940	Metamorphosed Chondrite Matrix	Ore	unit	no
+95941	Mantle Harzburgite Fines	Ore	unit	no
+95942	Anomalous Agglutinate Fines	Ore	unit	no
+95943	Hydrated Argillite Matrix	Ore	unit	no
+95944	Hydrated Serpentinite Fines	Ore	unit	no
+95945	Serpentinized Peridotite Matrix	Ore	unit	no
+95988	Transponder	Modules	unit	no
+96015	Primordial Chondrule Matrix	Ore	unit	no
+96016	Hydrated Serpentinite Dust	Ore	unit	no
+96017	Shocked Pyroxenite Breccia	Ore	unit	no
+96018	Shocked Impactite Clasts	Ore	unit	no
+96019	Shocked Impactite Composite	Ore	unit	no
+96020	Refractory Chondrite Dust	Ore	unit	no
+96021	Oxidized Claystone Matrix	Ore	unit	no
+96022	Primitive Lodranite Breccia	Ore	unit	no
+96023	Shocked Chromitite Nodules	Ore	unit	no
+96024	Reduced Aubrite Grains	Ore	unit	no
+96025	Refractory Xenolith Nodules	Ore	unit	no
+96026	Primitive Xenolith Chondrules	Ore	unit	no
+96027	Irradiated Xenolith Crust	Ore	unit	no
+96028	Irradiated Cryoconite Crust	Ore	unit	no
+96029	Hydrated Clathrate Matrix	Ore	unit	no
+96033	Strain	Other	kg	no
+96034	Strain	Other	kg	no
+96035	Phase Reagent	Other	unit	no
+96039	Beacon	Modules	unit	no
+96055	Stellar Array	Modules	unit	no
+96099	Field Sentry	Other	unit	no
+96105	Psyche Veil	Other	unit	no
+96106	Phase Cerement	Other	unit	no
+96533	Native Reef Nuggets	Ore	unit	no
+96534	Brecciated Howardite Nodules	Ore	unit	no
+96535	Hydrated Evaporite Veins	Ore	unit	no
+96536	Reduced Aubrite Inclusions	Ore	unit	no
+96537	Native Chalcocite Lode	Ore	unit	no
+96540	Moon Eater	Other	unit	no
+96579	Shocked Xenolith Breccia	Ore	unit	no
+96580	Reduced Xenolith Veins	Ore	unit	no
+96697	Organics	Refined materials	kg	no
+96700	Carbon	Refined materials	kg	no
+96701	Carbon Dioxide	Refined materials	kg	no
+96702	Chromite-spinel	Refined materials	kg	no
+96703	Copper	Refined materials	kg	no
+96704	Feldspar	Refined materials	kg	no
+96705	Platinoids	Refined materials	kg	no
+96706	Ilmenite	Refined materials	kg	no
+96707	Iron sulfide	Refined materials	kg	no
+96709	Light Volatiles	Refined materials	kg	no
+96710	Nickel-iron	Refined materials	kg	no
+96711	Olivine	Refined materials	kg	no
+96712	Schreibersite	Refined materials	kg	no
+96713	Silica	Refined materials	kg	no
+96715	Silicon carbide	Refined materials	kg	no
+96716	Tetrataenite	Refined materials	kg	no
+96717	Water	Refined materials	kg	no
+97209	Collier	Other	unit	no
+97261	Shifter	Other	unit	no
+97301	Exclave General Section R01	Other	unit	no
+97302	Exclave General Section R02	Other	unit	no
+97303	Exclave General Section R03	Other	unit	no
+97304	Exclave General Section R0	Other	unit	no
+97359	Propulsion Engine R25	Modules	unit	yes
+97360	Propulsion Engine R50	Modules	unit	yes
+97399	Conservator Defenders Spawner Easy	Other	kg	no
+97402	Conservator Defenders Spawner Hard	Other	kg	no
+97403	Conservator Defenders Spawner Medium	Other	kg	no
+97404	Conservator Resource Gatherers Spawner	Other	kg	no
+97486	Overflow Container	Other	unit	no
+97517	Printer	Modules	unit	no
+97518	Matter Processor	Modules	unit	no
+97937	Inkstone	Ore	unit	no
+97938	Bitumen	Ore	unit	no
+97939	Greenstone	Ore	unit	no
+97940	Adamant	Ore	unit	no
+97941	Fieldstone	Ore	unit	no
+97942	Clinker	Ore	unit	no
+97943	Pyroxenite	Ore	unit	no
+97944	Brimstone	Ore	unit	no
+97945	Basalt	Ore	unit	no
+97946	Lampblack	Ore	unit	no
+97947	Bloom	Ore	unit	no
+97948	Floe	Ore	unit	no
+97949	Noble	Ore	unit	no
+97950	Ochre	Ore	unit	no
+97951	Peridotite	Ore	unit	no
+97952	Evaporite	Ore	unit	no
+97953	Hoarfrost	Ore	unit	no
+97996	Pyroxene	Refined materials	kg	no
+97997	Magnetite	Refined materials	kg	no
+97998	Serpentine	Refined materials	kg	no
+97999	Salts	Refined materials	kg	no
+98175	Fusion Head	Components	unit	no
+98176	Heat Frame	Components	unit	no
+98177	Arc Shroud	Components	unit	no
+98178	R10 Chamber	Components	unit	no
+98179	R25 Chamber	Components	unit	no
+98180	R50 Chamber	Components	unit	no
+98181	Ion Detector Sensor	Components	unit	no
+98182	Ion Detector Tube	Components	unit	no
+98183	Sensor Proof Mass	Components	unit	no
+98184	Chamber Proof Mass	Components	unit	no
+98185	Bay Tank Segment	Components	unit	no
+98186	Blister Tank Segment	Components	unit	no
+98187	Transponder Antenna	Components	unit	no
+98188	Beacon Antenna	Components	unit	no
+98189	Laser Beam Head	Components	unit	no
+98190	Needle Beam Head	Components	unit	no
+98191	Extractor Beam Head	Components	unit	no
+98198	Recycled Lens Blank	Components	unit	no
+98199	Synthetic Lens Blank	Components	unit	no
+98200	Needle Lens Blank	Components	unit	no
+98201	Round Charge (Pyro)	Refined materials	kg	no
+98202	Round Charge (Slug)	Refined materials	kg	no
+98203	Heat Reflector Layer	Components	unit	no
+98204	Neural Damping Lattice	Components	unit	no
+98205	Phase-Stable Wrap	Components	unit	no
+98206	Psyche Carrier	Refined materials	kg	no
+98207	Phase Carrier	Refined materials	kg	no
+98208	Coolant Gel	Refined materials	kg	no
+98209	Scavenger Catalyst	Refined materials	kg	no
+98210	Signal Wiring	Components	unit	no
+98211	Conductor Winding	Components	unit	no
+98212	Magnet	Components	unit	no
+98213	Heating Element	Components	unit	no
+98214	Structural Plate	Components	unit	no
+98215	Oxidiser	Components	unit	no
+98216	Optic	Components	unit	no
+98217	Propellant Grain	Components	unit	no
+98218	Projectile	Components	unit	no
+98295	External Section Repair Unit (ESRU)	Modules	unit	no
+98308	Cargo Hold	Modules	unit	no
+98323	RASP	Other	unit	no
+98325	Focused Repair Charge	Other	unit	no
+98357	Exclave General Root 02	Other	unit	no
+98366	Exclave General Joint 01v20	Other	unit	no
+98367	Exclave General Joint 01v21	Other	unit	no
+98368	Exclave General Joint 01v22	Other	unit	no
+98375	Round Charge (Gyrojet)	Refined materials	kg	no
+98376	Control Frame	Components	unit	no
+98377	Radiant Optical Dopant	Components	unit	no
+98378	Lumen Optical Dopant	Components	unit	no
+98379	Eclipse Optical Dopant	Components	unit	no
+98380	Gravion Optical Dopant	Components	unit	no
+98381	Thruster Chamber	Components	unit	no
+98460	EREV	Other	kg	no
+98461	VATRA	Other	kg	no
+98511	Assembler	Modules	unit	no
+98613	Headlight Controller	Modules	unit	no
+98614	Headlight	Modules	unit	no
+98649	Logic Die	Components	unit	no
+98662	Docking Exchange Storage (DES)	Modules	unit	no
+98666	C-Fuel	Fuel	kg	no
+98667	D-Fuel	Fuel	kg	no
+98670	Material Analyzer	Modules	unit	no
+98686	Railgun	Modules	unit	no
+98687	Railgun Slug	Other	unit	no
+98688	Exclave Section 01 Construction	Other	unit	no
+98692	Docking Clamp	Modules	unit	no
+98693	Exclave General Root 03	Other	unit	no
+98696	Exclave General Section 01v43	Other	unit	no
+98830	Exclave Mobility Extension 01	Other	unit	no
+98833	Ore Hold	Modules	unit	no
+98838	Hatch	Modules	unit	no
+98843	Round Charge (Plasma)	Refined materials	kg	no
+98844	Round Charge (Howitzer)	Refined materials	kg	no
+98847	Thermal Detector	Modules	unit	no
+98848	Network Relay	Modules	unit	no
+98849	Transmitter	Modules	unit	no
+98850	Marrow	Ore	unit	no
+98851	Char	Ore	unit	no
+98852	Mire	Ore	unit	no
+98853	Pitch	Ore	unit	no
+98854	Spar	Ore	unit	no
+98855	Soot	Ore	unit	no
+98856	Scale	Ore	unit	no
+98857	Ember	Ore	unit	no
+98858	Bone	Ore	unit	no
+98859	Ingot	Ore	unit	no
+98860	Grist	Ore	unit	no
+98861	Spall	Ore	unit	no
+98862	Rind	Ore	unit	no
+98863	Flint	Ore	unit	no
+98864	Murk	Ore	unit	no
+98865	Glaze	Ore	unit	no
+98866	Tinder	Ore	unit	no
+98871	Projector: Skull	Modules	unit	no
+98872	Leap Booster	Modules	unit	no
+98873	Leap Twin Booster	Modules	unit	no
+98996	D-Reactor	Modules	unit	no
+98997	C-Reactor	Modules	unit	no
+98999	Nest	Modules	unit	no
+99001	Palladium	Components	unit	no
+99002	Worn Fittings	Other	unit	no
+99003	Cargo Debris	Other	unit	no
+99010	Leech Test Spawner	Other	kg	no
+99012	Industrial Waste	Other	unit	no
+99013	Crystalline Refuse	Other	unit	no
+99014	Debris	Other	unit	no
+99016	Propulsion Component A	Other	unit	no
+99020	Contaminated Neuron	Other	unit	no
+99029	Cargo Container	Modules	unit	no
+99030	Launch Chute	Modules	unit	no
+99033	Nursery	Modules	unit	no
+99034	Displacement Shield	Modules	unit	no
+99059	M-Lens Rack	Modules	unit	no
+99060	C-Lens Rack	Modules	unit	no
+99061	Fire Control Unit	Modules	unit	no
+99200	Coolant	Other	unit	no
+99201	Crude Matter Hold	Modules	unit	no
+99209	Chemical Ammo Rack	Modules	unit	no
+99221	Cast Torch	Modules	unit	no
+99222	Torchlighter	Modules	unit	no
+99223	Projector: Horns	Modules	unit	no
+99224	Projector: Wings	Modules	unit	no
+99225	Exclave General Root 04	Other	unit	no
+99253	Slug Rack	Modules	unit	no
+99274	CHISTA	Modules	unit	no
+99282	Shelter	Other	unit	no
+99294	Chipped Lens	Other	unit	no
+99388	Crude Matter	Ore	unit	no
+99390	Static Projection Kit	Other	unit	no
+99393	Quarrier	Other	unit	no
+99396	RASP	Other	kg	no
+99397	Static Gate Kit	Other	unit	no
+99399	Exclave Utility Section 01v01	Other	unit	no
+99400	Exclave Utility Section 01v02	Other	unit	no
+99401	Exclave Utility Section 01v03	Other	unit	no
+99402	Exclave Utility Section 01v04	Other	unit	no
+99403	Exclave Utility Section 01v05	Other	unit	no
+99404	Exclave Utility Section 01v06	Other	unit	no
+99405	Exclave Utility Section 01v07	Other	unit	no
+99406	Exclave Utility Section 01v08	Other	unit	no
+99407	Exclave Utility Section 01v09	Other	unit	no
+99408	Exclave Utility Section 01v10	Other	unit	no
+99409	Exclave Utility Section 01v11	Other	unit	no
+99418	Locus	Modules	unit	no
+99419	Anchor	Modules	unit	no
+99420	Targeting Computer	Modules	unit	no
+99446	Girder	Components	unit	no
+99464	Torch Ejector	Modules	unit	no
+99476	Bastion Lattice	Other	unit	no
+99477	Apocalypse Lattice	Other	unit	no
+99478	Archangel Lattice	Other	unit	no
+99479	Exterminata Lattice	Other	unit	no
+99483	Brine	Refined materials	kg	no
+99514	Tainted Slug Round	Other	unit	no
+99515	Stalker Slug Round	Other	unit	no
+99516	Sanguine Slug Round	Other	unit	no
+99551	Quench	Modules	unit	no
+99663	Emergency Assembler	Modules	unit	no

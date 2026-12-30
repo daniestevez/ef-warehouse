@@ -1,0 +1,40 @@
+# The EVE Frontier world packages on Stillness, from world-contracts
+# `deployments/live/world.json` (https://github.com/evefrontier/world-contracts).
+# These change only when a new cycle redeploys the world; upgrades within a
+# cycle are found through each package's UpgradeCap.
+
+# Expected chain (first 4 bytes of the genesis checkpoint digest): Sui testnet.
+chain_id = "4c78adac"
+# Game server whose world this is.
+tenant = "stillness"
+
+# Each world package: `original_id` (its types are named after it) and the
+# `upgrade_cap` object recording its latest version. The key is also the name
+# of the generated Rust module.
+[packages.core]
+original_id = "0x69391a9f041505d76bca1377f013a71c3330512925a2ba8b66585cd459a63c68"
+upgrade_cap = "0x2e069e38392cc874b663f5b23ed6f9613ca3fc6f9d7951628efe7ff5056b48eb"
+
+[packages.character]
+original_id = "0xb7e1d0005ca7a53bb38ed60070738dd03372440c4e0a09d43987e7dc46349c12"
+upgrade_cap = "0x5c3bfb5e2b486a7955a7ba35691a894d02170884353449db2ee7239750cd5254"
+
+[packages.metadata]
+original_id = "0x2feb4f4e7ddadb053c445426e5104d2482b64f2f8b3803c914cf4974da3b0254"
+upgrade_cap = "0x57b187565bbe9e1252131cc196388c22c54cdb166ee551315048ade37e4ba574"
+
+[packages.variant]
+original_id = "0x36c569fed82d786c3fe6edc31e85252df8d6ac585da471f86c2a2b04aeaafc4f"
+upgrade_cap = "0x1632137698fed50b09b38c16f1dbe89ffb0955aff9f594bff19ec9f2c4a0c2fe"
+
+[packages.power]
+original_id = "0x83d87ac49045b7a439fb03ea9453bbfa75b783a733a13ae90145fed943e2c72f"
+upgrade_cap = "0xe51608052345a850b73c05d6a406e6886891cdb616dfe88452ac7a544a0b9cdf"
+
+[packages.inventory]
+original_id = "0x08f6ccd3c9759f6982d9275d4300315f4d3daf58db106435efb344498b5da53d"
+upgrade_cap = "0x6ccc26d7c443194826bad27b729ca341d7d5ce7dc6b16a2fb8a98733f2f7e8b0"
+
+[packages.generic_module]
+original_id = "0xb97572a176f61aee470d4bd663b90ff5e81e1c3992a36d62f0aca70597661837"
+upgrade_cap = "0x662ec6f31c3560214792bb35ed08ec8ffc37eac72ba4391529229adafea8e9a9"
