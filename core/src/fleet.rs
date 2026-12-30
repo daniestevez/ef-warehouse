@@ -14,6 +14,7 @@ use ef_warehouse_world::core::component::Component;
 use ef_warehouse_world::core::entity::{
     AdminActionsKey, ComponentKey, DockedEntitiesKey, Entity, OwnerActionsKey, PolicyKey,
 };
+use ef_warehouse_world::core::entity_key::EntityKey;
 use ef_warehouse_world::core::policy::Policy;
 use ef_warehouse_world::generic_module::generic_module::GenericModule;
 use ef_warehouse_world::inventory::inventory::Inventory;
@@ -285,6 +286,43 @@ fn others_can_take(policy: &Policy, owner_actions: &[(String, Action)], storage:
             .any(|r| r.component_id == Some(storage))
             && is_public(policy, "inventory::CargoOut", name)
     })
+}
+
+/// The registry of characters, ships and structures, which their object IDs are
+/// derived from: new with every cycle.
+const REGISTRY: Address =
+    Address::from_static("0x38c29224449f6ddac6ea6c0d0680ebb318c4c373daeb25d6847e9c366f0e2ac8");
+
+/// The object ID of the character, ship or structure with this ID in the game.
+fn object_id(game_id: u64) -> Result<Address> {
+    let key = EntityKey {
+        id: game_id,
+        tenant: packages::TENANT.to_owned(),
+    };
+    let bytes = bcs::to_bytes(&key).context("encoding an ID")?;
+    Ok(REGISTRY.derive_object_id(&EntityKey::type_tag(), &bytes))
+}
+
+/// The object ID and the owner's wallet of the ship or structure with this ID
+/// in the game.
+pub async fn find_owner(chain: &Chain, game_id: u64) -> Result<(Address, Address)> {
+    let id = object_id(game_id)?;
+    let owner = async {
+        let entity: Entity = chain.object(id).await?;
+        let cap = entity.access_cap_id.context("it has no owner")?;
+        let character = chain.owner(cap.bytes).await?;
+        let identity = chain
+            .dynamic_fields(character)
+            .await?
+            .iter()
+            .find_map(|f| f.value_as::<Component<Identity>>())
+            .context("its owner is not a character")??;
+        anyhow::Ok(identity.inner.owner)
+    };
+    let owner = owner
+        .await
+        .with_context(|| format!("looking for the owner of {game_id}"))?;
+    Ok((id, owner))
 }
 
 /// The assemblies with storages of the characters of `wallet`: ships first,

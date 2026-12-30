@@ -258,6 +258,19 @@ impl Chain {
         Ok(cap.package.bytes)
     }
 
+    /// The address or object that owns object `id`.
+    pub(crate) async fn owner(&self, id: Address) -> Result<Address> {
+        self.read(id, &["owner"])
+            .await?
+            .with_context(|| format!("object {id} does not exist"))?
+            .owner
+            .filter(|o| o.kind() == OwnerKind::Address)
+            .and_then(|o| o.address)
+            .with_context(|| format!("object {id} has no owner"))?
+            .parse()
+            .context("bad owner address")
+    }
+
     /// Object `id` as an input of a transaction. Checks that its ownership
     /// allows that use.
     pub(crate) async fn input(&self, id: Address, how: Use) -> Result<ObjectInput> {

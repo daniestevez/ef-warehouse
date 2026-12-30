@@ -18,6 +18,7 @@ pub fn App() -> impl IntoView {
     view! {
         <Header />
         <main>
+            <InTab />
             <Notices />
             {move || match state.session.get() {
                 None => view! { <Welcome /> }.into_any(),
@@ -32,6 +33,22 @@ pub fn App() -> impl IntoView {
 
 fn state() -> State {
     expect_context()
+}
+
+/// Says what to do in the game's DAPP tab.
+#[component]
+fn InTab() -> impl IntoView {
+    let state = state();
+    view! {
+        <Show when=move || state.in_tab.get()>
+            <p class="notice">
+                "The game's wallet does not work inside this tab, so here you can only look. To move things, open the "
+                <a href="./" target="_blank">
+                    "full page"
+                </a> " with Ctrl+Click."
+            </p>
+        </Show>
+    }
 }
 
 /// Links to the examples. They load the page again, as the address in it says
@@ -56,11 +73,15 @@ fn Header() -> impl IntoView {
     let state = state();
     let busy = move || state.busy.get().is_some();
     let session = move |s: Session| {
+        let only_looking = s.wallet.is_none();
         view! {
             <span class="address" title=s.address.to_string()>
                 {short(s.address)}
             </span>
-            {s.wallet.is_none().then(|| view! { <a href="./">"Go to your own warehouse"</a> })}
+            {move || {
+                (only_looking && !state.in_tab.get())
+                    .then(|| view! { <a href="./">"Go to your own warehouse"</a> })
+            }}
             <button on:click=move |_| state.refresh() disabled=busy>
                 "Refresh"
             </button>
@@ -158,6 +179,9 @@ fn Welcome() -> impl IntoView {
             <div class="connect">
                 {move || {
                     let wallets = state.wallets.get();
+                    if state.in_tab.get() {
+                        return ().into_any();
+                    }
                     if wallets.is_empty() {
                         return view! {
                             <p>
@@ -212,7 +236,10 @@ fn Panels() -> impl IntoView {
         let only_looking = state
             .session
             .with(|s| s.as_ref().is_none_or(|s| s.wallet.is_none()));
-        if only_looking {
+        if only_looking && state.in_tab.get() {
+            // `InTab` says why.
+            Some("")
+        } else if only_looking {
             Some("You are only looking: just the owner can move things.")
         } else if !docked.get() {
             Some("Dock the ship with the warehouse to move things between them.")

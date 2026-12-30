@@ -40,6 +40,14 @@ fn address(s: Option<String>) -> Result<Option<Address>> {
         .transpose()
 }
 
+/// Whether using this wallet here would crash the page: the game's own wallet
+/// does, as of 2026-12-30, in the DAPP tab of an assembly, which is a frame.
+pub fn crashes_here(name: &str) -> bool {
+    let window = leptos::prelude::window();
+    let framed = !matches!(window.top(), Ok(Some(top)) if top == window);
+    framed && name.starts_with("EVE Frontier Client Wallet")
+}
+
 /// Calls `found` with the name of each wallet, now or when it appears.
 pub fn watch(found: impl FnMut(String) + 'static) {
     let found = Closure::new(found);

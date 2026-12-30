@@ -35,6 +35,9 @@ pub enum Notice {
 pub struct State {
     /// The names of the wallets found.
     pub wallets: RwSignal<Vec<String>>,
+    /// Whether the page is in the game's DAPP tab, where the wallet cannot be
+    /// used.
+    pub in_tab: RwSignal<bool>,
     pub session: RwSignal<Option<Session>>,
     /// The player's ships and structures with storages, once read.
     pub fleet: RwSignal<Option<Vec<Assembly>>>,
@@ -59,6 +62,7 @@ impl State {
     pub fn new() -> Self {
         Self {
             wallets: RwSignal::default(),
+            in_tab: RwSignal::default(),
             session: RwSignal::default(),
             fleet: RwSignal::default(),
             busy: RwSignal::default(),
@@ -71,17 +75,29 @@ impl State {
         }
     }
 
-    /// Looks for wallets, and connects to one that already knows this page.
+    /// Looks for wallets, and connects to one that already knows this page,
+    /// unless the page's address says what to show.
     pub fn start(self) {
-        if let Some(address) = address_in_url() {
+        let address = parameter("address").and_then(|a| a.parse().ok());
+        if let Some(address) = address {
             self.open(Session {
                 address,
                 wallet: None,
             });
-            return;
         }
         wallet::watch(move |name| {
+            if wallet::crashes_here(&name) {
+                self.in_tab.set(true);
+                let item = parameter("itemId").and_then(|id| id.parse().ok());
+                if let (None, Some(item)) = (address, item) {
+                    self.look_at(item);
+                }
+                return;
+            }
             self.wallets.update(|w| w.push(name.clone()));
+            if address.is_some() {
+                return;
+            }
             spawn_local(async move {
                 // Only a wallet that has something to ask gives an error.
                 if let Ok(Some(address)) = wallet::connect(&name, true).await
@@ -90,6 +106,22 @@ impl State {
                     self.connected(name, address);
                 }
             });
+        });
+    }
+
+    /// Shows the ship or structure with this ID in the game, only to look.
+    fn look_at(self, game_id: u64) {
+        self.run("Reading the chain…", async move {
+            let chain = node::chain().await?;
+            let (id, address) = fleet::find_owner(&chain, game_id).await?;
+            self.open(Session {
+                address,
+                wallet: None,
+            });
+            // Whichever it is, the other one is left to choose.
+            self.ship.set(Some(id));
+            self.warehouse.set(Some(id));
+            Ok(())
         });
     }
 
@@ -205,10 +237,16 @@ impl State {
         let bases = || fleet.iter().filter(|a| !a.ship);
         let docked = |s: &Assembly| bases().find(|b| b.reaches(s)).map(|b| b.id);
 
+        let kept = keep(self.warehouse.get_untracked(), false);
+        let near = || {
+            let base = bases().find(|b| Some(b.id) == kept)?;
+            ships().find(|s| s.reaches(base)).map(|s| s.id)
+        };
         let ship = keep(self.ship.get_untracked(), true)
+            .or_else(near)
             .or_else(|| ships().find(|s| docked(s).is_some()).map(|s| s.id))
             .or_else(|| ships().next().map(|s| s.id));
-        let warehouse = keep(self.warehouse.get_untracked(), false)
+        let warehouse = kept
             .or_else(|| ships().find(|s| Some(s.id) == ship).and_then(docked))
             .or_else(|| bases().next().map(|b| b.id));
         self.fleet.set(Some(fleet));
@@ -392,9 +430,9 @@ impl State {
     }
 }
 
-/// The address in `?address=0x…`, to look at without a wallet.
-fn address_in_url() -> Option<Address> {
+/// A parameter in the page's address, such as `?address=0x…`.
+fn parameter(name: &str) -> Option<String> {
     let search = window().location().search().ok()?;
     let params = web_sys::UrlSearchParams::new_with_str(&search).ok()?;
-    params.get("address")?.parse().ok()
+    params.get(name)
 }

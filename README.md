@@ -34,6 +34,11 @@ testnet). It is not affiliated with CCP Games.
 - If two stacks of an item have the same quantity, the game shows nothing of
   what is in a Docking Exchange Storage. A withdrawal avoids it by taking up to
   2 kg more or less of a material.
+- You can set the page as the dApp URL of a ship or base, and open it in the
+  game. As of December 2026, the game crashes a page that uses its wallet
+  inside the DAPP tab (`web/frame-test.html` shows it), so there the page only
+  shows what the assembly's owner has stored: Ctrl+Click the URL to open the
+  full page.
 - Add `?address=0x…` to the page's address to look at any wallet's storages.
   The menu "Example warehouses" has some to see (`web/src/examples.rs`).
 
