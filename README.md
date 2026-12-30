@@ -40,7 +40,7 @@ You need [Rust](https://rustup.rs) with the `wasm32-unknown-unknown` target,
 and [Trunk](https://trunkrs.dev) (`cargo install --locked trunk`):
 
     cd web
-    trunk serve              # to try it, at http://127.0.0.1:8080
+    trunk serve              # to try it, at http://127.0.0.1:8347
     trunk build --release    # leaves the static site in web/dist
 
 The parts are:
