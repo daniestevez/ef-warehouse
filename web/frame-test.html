@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+  <!-- Finds out why the page does not show in the DAPP tab of the game: takes
+       the steps that the page takes, slowly, and says how each one goes. -->
+  <head>
+    <meta charset="utf-8" />
+    <title>EF Warehouse frame test</title>
+  </head>
+  <body>
+    <p>EF Warehouse frame test, version 1</p>
+    <p id="before"></p>
+    <ol id="log"></ol>
+    <script>
+      const log = document.getElementById("log");
+      const say = (text) => {
+        const li = document.createElement("li");
+        li.textContent = text;
+        log.append(li);
+        return li;
+      };
+      const remember = (text) => {
+        try {
+          localStorage.setItem("frame-test", text);
+        } catch {}
+      };
+      try {
+        const last = localStorage.getItem("frame-test");
+        document.getElementById("before").textContent = `Last time: ${last ?? "never run"}`;
+      } catch (e) {
+        document.getElementById("before").textContent = `No storage: ${e.message}`;
+      }
+      const wait = (ms) => new Promise((done) => setTimeout(done, ms));
+      const limit = (ms, work) =>
+        Promise.race([work, wait(ms).then(() => { throw new Error("no answer"); })]);
+
+      const wallets = [];
+      const steps = {
+        "about": async () =>
+          [
+            `Chrome ${navigator.userAgent.match(/Chrome\/(\d+)/)?.[1]}`,
+            `${innerWidth}×${innerHeight}`,
+            `in a frame: ${self !== top}`,
+            `inside: ${[...(location.ancestorOrigins ?? [])].join(", ")}`,
+            `secure: ${isSecureContext}`,
+            `prefers dark: ${matchMedia("(prefers-color-scheme: dark)").matches}`,
+          ].join("; "),
+        "dark colours": async () => {
+          document.documentElement.style.colorScheme = "dark";
+          document.body.style.background = "#14130f";
+          document.body.style.color = "#ece7da";
+          return "done";
+        },
+        "WebAssembly": async () => {
+          await WebAssembly.instantiate(new Uint8Array([0, 97, 115, 109, 1, 0, 0, 0]));
+          return "works";
+        },
+        "Sui node": async () => {
+          const r = await fetch(
+            "https://fullnode.testnet.sui.io/sui.rpc.v2.LedgerService/GetServiceInfo",
+            {
+              method: "POST",
+              headers: { "content-type": "application/grpc-web+proto" },
+              body: new Uint8Array(5),
+            },
+          );
+          return `status ${r.status}, ${(await r.arrayBuffer()).byteLength} bytes`;
+        },
+        "wallets": async () => {
+          const api = { register: (...w) => (wallets.push(...w), () => {}) };
+          addEventListener("wallet-standard:register-wallet", (e) => e.detail(api));
+          dispatchEvent(new CustomEvent("wallet-standard:app-ready", { detail: api }));
+          await wait(500);
+          return wallets.map((w) => `${w.name} (${Object.keys(w.features)})`).join("; ") || "none";
+        },
+        "silent connection": async () => {
+          const c = wallets[0]?.features["standard:connect"];
+          return c ? `${(await c.connect({ silent: true })).accounts.length} accounts` : "no wallet";
+        },
+        "the page's files": async () => {
+          const html = await (await fetch("./", { cache: "no-store" })).text();
+          const files = [...new Set(html.match(/\.\/[\w./-]+\.(?:js|wasm|css)/g))];
+          const sizes = files.map(async (f) => {
+            const r = await fetch(f);
+            return `${f.split(".").at(-1)} ${r.status} ${(await r.arrayBuffer()).byteLength}`;
+          });
+          return (await Promise.all(sizes)).join("; ");
+        },
+        "the page itself": async () => {
+          const frame = document.createElement("iframe");
+          frame.style = "width: 95%; height: 300px";
+          frame.src = "./";
+          document.body.append(frame);
+          await wait(6000);
+          const d = frame.contentDocument;
+          const style = frame.contentWindow.getComputedStyle(d.body);
+          return [
+            `${d.readyState}; ${d.body.offsetWidth}×${d.body.offsetHeight}`,
+            `display ${style.display}, visibility ${style.visibility}, opacity ${style.opacity}`,
+            `says: ${d.body.innerText.slice(0, 200)}`,
+          ].join("; ");
+        },
+      };
+
+      (async () => {
+        for (const [name, step] of Object.entries(steps)) {
+          const li = say(`${name}…`);
+          remember(`stopped at "${name}"`);
+          // Enough to see it before anything goes wrong.
+          await wait(1500);
+          try {
+            li.textContent = `${name}: ${await limit(15000, step())}`;
+          } catch (e) {
+            li.textContent = `${name}: FAILED, ${e?.message ?? e}`;
+          }
+          await wait(500);
+        }
+        remember("reached the end");
+        say("The end.");
+      })();
+    </script>
+  </body>
+</html>
