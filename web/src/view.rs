@@ -13,7 +13,8 @@ use crate::state::{Notice, Session, State};
 pub fn App() -> impl IntoView {
     let state = State::new();
     provide_context(state);
-    state.start();
+    // Once the page is shown.
+    Effect::new(move |_| state.start());
     view! {
         <Header />
         <main>

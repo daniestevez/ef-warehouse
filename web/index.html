@@ -11,5 +11,16 @@
   </head>
   <body>
     <noscript>This page needs JavaScript and WebAssembly.</noscript>
+    <!-- Until the page starts, or says why it cannot. -->
+    <p id="loading">EF Warehouse is loading…</p>
+    <script>
+      const failed = (e) => {
+        const loading = document.getElementById("loading");
+        if (loading) loading.textContent = `EF Warehouse cannot start: ${e?.message ?? e}`;
+      };
+      addEventListener("TrunkApplicationStartupFailed", (e) => failed(e.detail.error));
+      addEventListener("error", (e) => failed(e.error ?? e.message));
+      addEventListener("unhandledrejection", (e) => failed(e.reason));
+    </script>
   </body>
 </html>

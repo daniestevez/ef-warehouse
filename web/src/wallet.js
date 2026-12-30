@@ -12,10 +12,15 @@ let onFound = () => {};
 
 function register(...found) {
   for (const w of found) {
-    const usable = w?.features?.[CONNECT] && w.features[EXECUTE] && w.chains?.includes(CHAIN);
-    if (usable && !wallets.has(w.name)) {
-      wallets.set(w.name, w);
-      onFound(w.name);
+    // A wallet that fails must not stop the page.
+    try {
+      const usable = w?.features?.[CONNECT] && w.features[EXECUTE] && w.chains?.includes(CHAIN);
+      if (usable && !wallets.has(w.name)) {
+        wallets.set(w.name, w);
+        onFound(w.name);
+      }
+    } catch (e) {
+      console.error("a wallet failed to register", e);
     }
   }
   return () => {};

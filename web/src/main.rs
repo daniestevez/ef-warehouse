@@ -13,4 +13,7 @@ mod wallet;
 fn main() {
     console_error_panic_hook::set_once();
     leptos::mount::mount_to_body(view::App);
+    if let Some(loading) = leptos::prelude::document().get_element_by_id("loading") {
+        loading.remove();
+    }
 }
